@@ -8,7 +8,9 @@ Open `index.html` in a browser.
 
 ## Put it online
 
-Upload `index.html` with the `images` and `menu` folders. Then change the `og:image` address near the top of `index.html` to a full web address, so shared links show a photo.
+The page is live at https://newthingsit.github.io/punjab-grill-brand-page/ through GitHub Pages. Every change pushed to `main` updates it within a few minutes.
+
+If the page moves to another web address, update the `og:url` and `og:image` lines near the top of `index.html`, so shared links still show a photo.
 
 ## Update it
 
