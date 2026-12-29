@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punjab Grill | Book a table or order food online</title>
+<meta name="description" content="Reserve a table at a Punjab Grill restaurant near you, or order kebabs, curries and biryani online for delivery.">
+<meta name="theme-color" content="#070606">
+<meta property="og:title" content="Punjab Grill | Book a table or order food online">
+<meta property="og:description" content="Reserve a table at a restaurant near you, or order online for delivery.">
+<!-- Link previews need a full web address: change this to your own copy of images/rooms/felix-plaza.webp once the page is live. -->
+<meta property="og:image" content="https://punjabgrill.in/wp-content/themes/marco/image/gallery/locations/bkc/00004883.jpg">
+<link rel="icon" href="images/icon.png">
+<link rel="preload" as="image" href="images/dishes/tandoori-chicken.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Noto+Serif+Gurmukhi:wght@500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#070606;--gold:#ecc06c;--maroon:#8b1620;--cream:#fbf3e6;--soft:#d9ccbb;--text:#231a17;
+  --head:Federo,"Josefin Sans","Century Gothic",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;background:var(--ink);color:#fff;color-scheme:dark;font:16px/1.6 Poppins,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,60px)}
+p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pad{padding-inline:max(5vw,16px)}
+.wrap{max-width:1280px;margin-inline:auto}
+.band{padding-block:clamp(56px,7.5vw,108px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--gold);color:var(--text);font-weight:600;text-decoration:none;border-radius:6px;transition:background .2s}
+.btn:hover{background:#f7d796}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.line:hover{background:#fff;color:var(--text)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px 20px;padding-block:10px;background:var(--ink)}
+.logo{margin-right:auto}
+.logo img{width:auto;height:56px}
+.top nav a{display:inline-block;padding:10px 12px;text-decoration:none}
+.top nav a:hover{color:var(--gold)}
+.top .btn{min-height:44px;padding:8px 20px}
+
+/* Hero */
+.hero{position:relative;display:grid;align-items:center;min-height:min(calc(100svh - 76px),800px);padding-block:48px;overflow:hidden}
+.hero img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:50% 58%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.hero .words{position:relative;max-width:600px}
+.hello{font:500 clamp(24px,2.8vw,38px)/1.4 "Noto Serif Gurmukhi",serif;color:var(--gold)}
+.hero h1{font-size:clamp(44px,6.4vw,90px);margin:6px 0 18px}
+.say{max-width:42ch;font-size:18px;margin-bottom:28px}
+
+/* Food */
+.food{padding-top:clamp(40px,5vw,72px)}
+.intro{max-width:640px}
+.intro p{margin-top:14px;font-size:18px}
+.dishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(240px,25vw,350px);gap:12px;margin:clamp(28px,4vw,48px) 0 32px}
+.dishes li{position:relative;overflow:hidden;background:#141010}
+.dishes .tall{grid-row:span 2}
+.dishes .wide{grid-column:span 2}
+.dishes img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.dishes li:hover img{transform:scale(1.04)}
+.dishes div{position:absolute;inset:auto 0 0;padding:70px 20px 18px;background:linear-gradient(transparent,rgb(7 6 6/.82) 48%,rgb(7 6 6/.94))}
+.dishes h3{font-size:clamp(22px,2vw,28px);color:var(--gold)}
+.dishes p{font-size:15px;line-height:1.45;margin-top:4px}
+
+/* Dining rooms */
+.rooms{background:var(--maroon)}
+.top-line{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.pics{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:repeat(2,clamp(180px,19vw,270px));gap:12px;margin-top:36px}
+.pics figure{margin:0;position:relative}
+.pics figure:first-child{grid-row:span 2}
+.pics img{width:100%;height:100%;object-fit:cover}
+.pics figcaption{position:absolute;left:0;bottom:0;padding:6px 14px;background:var(--maroon);font-size:14px}
+
+/* Outlet finder */
+.where{background:var(--cream);color:var(--text);color-scheme:light}
+.where :focus-visible{outline-color:var(--maroon)}
+.where h2{color:var(--maroon)}
+.tools{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px 40px;margin-top:32px;align-items:start}
+label{display:block;font-weight:500;margin-bottom:6px}
+input{width:100%;min-height:52px;font:inherit;padding:10px 16px;border:2px solid var(--text);border-radius:6px;background:#fff;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 14px;border:0;border-radius:6px;background:#f0dfc4;color:var(--text);cursor:pointer}
+.chips button:hover{background:#e6cda4}
+.chips button[aria-pressed=true]{background:var(--maroon);color:#fff}
+.count{font:400 28px/1.2 var(--head);margin:36px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden}
+.card>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.card>.none{aspect-ratio:3/2;background:var(--ink) url("images/logo-gold.png") 50%/52% no-repeat}
+.card>div:last-child{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
+.card h3{font-size:23px}
+.card p{font-size:15px;line-height:1.5;margin:8px 0 6px}
+.card .links{display:flex;flex-wrap:wrap;gap:0 18px;margin:auto 0 10px;font-size:15px}
+.card .links a{padding:9px 0;text-underline-offset:3px}
+.card .btn{min-height:46px;padding:8px 14px;background:var(--maroon);color:#fff}
+.card .btn:hover{background:#6d0f18}
+.card .btn.call{background:none;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--maroon)}
+.card .btn.call:hover{background:var(--maroon);color:#fff}
+.tip{margin-top:22px;font-size:15px}
+
+/* Story */
+.story .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);align-items:center}
+.story img{width:100%;aspect-ratio:1;object-fit:cover;object-position:78% 50%}
+.story p{margin-top:18px;max-width:56ch}
+.awards{margin-top:28px;border-top:1px solid #5b4a37}
+.awards li{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid #5b4a37}
+.awards b{font:400 24px/1.3 var(--head);color:var(--gold);flex:0 0 58px}
+
+/* Last call */
+/* The restaurant sign stays visible at the top of the photo, with the words below it. */
+.last{display:grid;place-items:end center;text-align:center;min-height:clamp(520px,52vw,720px);padding-bottom:clamp(40px,5vw,72px);background:linear-gradient(transparent 40%,rgb(7 6 6/.86) 72%,var(--ink)),url("images/rooms/thane-night.webp") 50% 50%/cover var(--ink)}
+.last>div{display:grid;justify-items:center;gap:26px}
+.last .row{justify-content:center}
+footer{padding-block:48px 36px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+footer h3{font-size:22px;color:var(--gold);margin-bottom:8px}
+footer a{display:inline-block;padding:5px 0}
+footer .note{grid-column:1/-1;font-size:14px;color:var(--soft);border-top:1px solid #5b4a37;padding-top:20px}
+.bar{display:none}
+
+@media(max-width:960px){
+  .top nav{display:none}
+  .hero .words{max-width:47vw}
+  .hero h1{font-size:clamp(44px,7.4vw,68px)}
+  .dishes{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(210px,44vw,380px);grid-auto-flow:dense}
+  .dishes .tall img{object-position:50% 85%}
+  .dishes .tall{grid-row:auto}
+  .tools{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:70px}
+  .top .btn{display:none}
+  .logo{margin-inline:auto}
+  .logo img{height:50px}
+  .hero{align-content:end;min-height:calc(100svh - 70px);padding-block:0 32px}
+  .hero img{width:100%;height:66%;object-position:50% 70%;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .hero .words{max-width:none}
+  .hero h1{font-size:44px;margin:2px 0 12px}
+  .say{font-size:16px;margin-bottom:20px}
+  .hero .row{gap:8px}
+  .last .row{gap:8px}
+  .last .row .btn{padding-inline:16px}
+  .hero .row .btn{flex:1 1 auto;padding-inline:12px;white-space:nowrap}
+  .dishes{gap:22px 12px;grid-auto-rows:auto}
+  .dishes li{background:none}
+  .dishes img{height:210px}
+  .dishes div{position:static;padding:10px 0 0;background:none}
+  .dishes p{font-size:14px}
+  .pics{grid-template-columns:1fr 1fr;grid-template-rows:230px 170px;gap:8px}
+  .pics figure:first-child{grid-row:auto;grid-column:1/-1}
+  .pics figcaption{font-size:13px;padding:5px 10px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px}
+  .chips button{flex:none}
+  .story .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  footer{padding-bottom:100px}
+  .bar{position:fixed;inset:auto 0 0;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--ink);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .bar.on{transform:none;visibility:visible}
+  .bar .btn{padding:10px 8px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top pad" id="top">
+  <a class="logo" href="#top"><img src="images/logo-gold.png" alt="Punjab Grill" width="560" height="249"></a>
+  <nav aria-label="Page sections">
+    <a href="#food">Food</a>
+    <a href="#rooms">Dining rooms</a>
+    <a href="#outlets">Outlets</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <a class="btn" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+  <a class="btn line" href="https://delivery.punjabgrill.in/">Order online</a>
+</header>
+
+<main>
+<section class="hero pad">
+  <img src="images/dishes/tandoori-chicken.webp" alt="Smoke rising from tandoori chicken in a brass bowl" fetchpriority="high">
+  <div class="words">
+    <p class="hello" lang="pa">ਜੀ ਆਇਆਂ ਨੂੰ</p>
+    <h1>The royal table of Punjab</h1>
+    <p class="say">Kebabs from the tandoor, dal simmered through the night and biryani sealed on dum. Join us at a restaurant, or have it delivered.</p>
+    <div class="row" id="actions">
+      <a class="btn" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+      <a class="btn line" href="https://delivery.punjabgrill.in/">Order food online</a>
+    </div>
+  </div>
+</section>
+
+<section class="food band pad" id="food">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Fire, smoke and patience</h2>
+      <p>A few favourites from the 2026-27 menu.</p>
+    </div>
+    <ul class="dishes">
+      <li class="tall"><img loading="lazy" src="images/dishes/dal-punjab-grill.webp" alt="Black dal in a brass pan with a smoking bowl of charcoal in the centre"><div><h3>Dal Punjab Grill</h3><p>Whole black lentils, cooked overnight and finished with butter and smoke</p></div></li>
+      <li class="wide"><img loading="lazy" src="images/dishes/rasmalai.webp" alt="Yellow rasmalai topped with almonds and petals on a gold plate" style="object-position:30% 45%"><div><h3>Rasmalai</h3><p>Soft chenna in saffron milk</p></div></li>
+      <li class="tall"><img loading="lazy" src="images/dishes/laal-maans.webp" alt="Mutton on the bone in a red gravy, with a hand squeezing lime over it"><div><h3>Laal Maans</h3><p>Mutton on the bone, slow-cooked with fiery red chillies</p></div></li>
+      <li><img loading="lazy" src="images/dishes/beetroot-kebab.webp" alt="Five crisp beetroot kebabs on a banana leaf" style="object-position:42% 40%"><div><h3>Beetroot Kebab</h3><p>Filled with hung curd and peanut butter</p></div></li>
+      <li><img loading="lazy" src="images/dishes/mutton-biryani.webp" alt="Mutton biryani in a dark bowl" style="object-position:50% 25%"><div><h3>Mutton Dum Biryani</h3><p>Basmati and mutton, sealed and slow-cooked</p></div></li>
+    </ul>
+    <div class="row">
+      <a class="btn" href="https://delivery.punjabgrill.in/">Order food online</a>
+      <a class="btn line" href="menu/punjab-grill-menu.pdf">See the full menu (PDF, 5 MB)</a>
+    </div>
+  </div>
+</section>
+
+<section class="rooms band pad" id="rooms">
+  <div class="wrap">
+    <div class="top-line">
+      <div class="intro">
+        <h2>Stay for a long dinner</h2>
+        <p>Tell us the outlet, date, time and number of guests, and we'll keep a table for you.</p>
+      </div>
+      <a class="btn" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+    </div>
+    <div class="pics">
+      <figure><img loading="lazy" src="images/rooms/noida-mall-of-india.webp" alt="Dining room with a green tiled bar and arched windows"><figcaption>DLF Mall of India, Noida</figcaption></figure>
+      <figure><img loading="lazy" src="images/rooms/mumbai-bkc.webp" alt="Marble entrance with a glowing Punjab Grill sign"><figcaption>BKC, Mumbai</figcaption></figure>
+      <figure><img loading="lazy" src="images/rooms/ludhiana.webp" alt="Long green banquette under a painted mural"><figcaption>Paragon Waterfront, Ludhiana</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="where band pad" id="outlets">
+  <div class="wrap">
+    <h2 id="total">Find your Punjab Grill</h2>
+    <div class="tools">
+      <div>
+        <label for="find">Search by city, area or mall</label>
+        <input id="find" type="search" placeholder="Try Pune or Cyber Hub" autocomplete="off">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Choose a city"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="cards" id="cards"></ul>
+    <p class="tip">Online booking asks you to select your outlet again. Where you see "Call to book", please phone the restaurant.</p>
+  </div>
+</section>
+
+<section class="story band pad" id="story">
+  <div class="wrap">
+    <img loading="lazy" src="images/rooms/felix-plaza.webp" alt="The gold Punjab Grill lion on a green plant wall at Felix Plaza, Gurugram">
+    <div>
+      <h2>Under the sign of the lion</h2>
+      <p>Our lion honours Maharaja Ranjit Singh, known as Sher-e-Punjab, the Lion of Punjab. We cook the food of undivided Punjab and its Frontier, shaped by Hindu, Sikh, Pathan and Punjabi kitchens.</p>
+      <p>Punjab Grill began in 2008 and is part of Lite Bite Foods.</p>
+      <ul class="awards">
+        <li><b>2019</b><span>Singapore Tatler Best Restaurants</span></li>
+        <li><b>2017</b><span>Times Food Awards, Best North Indian, Bangalore</span></li>
+        <li><b>2017</b><span>Thailand Tatler Best Restaurants</span></li>
+        <li><b>2014</b><span>Times Food Awards, Best North Indian, Gurgaon</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="last pad">
+  <div>
+    <h2>Your table or ours?</h2>
+    <div class="row">
+      <a class="btn" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+      <a class="btn line" href="https://delivery.punjabgrill.in/">Order food online</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pad">
+  <div class="wrap">
+    <div><h3>Opening hours</h3><p>Every day, 12 noon to 11:30 pm.<br>Hours may differ by outlet.</p></div>
+    <div><h3>Contact</h3><a href="mailto:pg.crm@lbf.co.in">pg.crm@lbf.co.in</a><br><a href="https://punjabgrill.in/">punjabgrill.in</a></div>
+    <div><h3>Follow us</h3><a href="https://www.instagram.com/punjabgrillofficial/">Instagram</a><br><a href="https://www.facebook.com/punjabgrill.official/">Facebook</a><br><a href="https://www.youtube.com/@punjabgrillofficial">YouTube</a></div>
+    <p class="note">Punjab Grill never asks for your card PIN, CVV, password or OTP. Please don't share them with anyone. Punjab Grill is a unit of Lite Bite Foods.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+  <a class="btn line" href="https://delivery.punjabgrill.in/">Order online</a>
+</div>
+
+<script>
+{
+  // Outlets from lbf.co.in/brand/punjab-grill, 29 December 2026.
+  // Each line: city, outlet, address, phone numbers, photo in images/outlets (or ''), 1 if it can be booked online (0 shows "Call to book").
+  // When an outlet is added to the booking app, change its last number to 1. Totals update by themselves.
+  const outlets = [
+    ["Jaipur", "Pacific Mall", "SH/4F/26, Pacific Mall, 42 VT Road, opposite Ryan International School, Mansarovar, Jaipur 302020", ["+917042523263"], "", 0],
+    ["Gorakhpur", "Gajraj Complex", "Upper Ground Floor, Gajraj Complex, NH-27, Mohaddipur, Gorakhpur 273008", ["+917042223980"], "", 0],
+    ["Mumbai", "Nesco, Goregaon", "NESCO Gate 2, Western Express Highway, Ram Mandir Road, Goregaon East, Mumbai 400063", ["+918130595492"], "", 1],
+    ["Gurugram", "Felix Plaza, Sector 82A", "S-22, 2nd Floor, Felix Plaza, Sector 82A, Gurugram 122001", ["+917827941191"], "gurugram-felix-plaza-sector-82a.webp", 0],
+    ["Delhi", "DLF Midtown Plaza, Moti Nagar", "F&B-308, 3rd Floor, DLF Midtown Plaza, Shivaji Maharaj Marg, Moti Nagar, New Delhi 110015", ["+917827941085"], "delhi-dlf-midtown-plaza-moti-nagar.webp", 0],
+    ["Bengaluru", "Bagmane Solarium City", "Bagmane Solarium City Campus, Doddanekkundi Extension, Mahadevapura, Bengaluru 560037", ["+919971992634"], "bengaluru-bagmane-solarium-city.webp", 1],
+    ["Mumbai", "Sky City Mall, Borivali", "T-06, 3rd Floor, Sky City Mall, Western Express Highway, Borivali, Mumbai 400066", ["+918826505904"], "mumbai-sky-city-mall-borivali.webp", 1],
+    ["Mumbai", "Lake Shore Mall, Thane", "SF-02, 2nd Floor, Lake Shore Mall, Eastern Express Highway, next to Jupiter Hospital, Thane West 400601", ["+918130595420"], "mumbai-lake-shore-mall-thane.webp", 1],
+    ["Delhi", "Unity One Elegante, Pitampura", "OF-11, 4th Floor, Unity One Elegante, Netaji Subhash Place, Pitampura, New Delhi 110034", ["+918130106658"], "delhi-unity-one-elegante-pitampura.webp", 1],
+    ["Mumbai", "Hiranandani Estate, Thane", "S-05 and S-06, Ground Floor, Quantum Building, Hiranandani Estate Road, Thane West 400607", ["+917827941170"], "mumbai-hiranandani-estate-thane.webp", 1],
+    ["Noida", "DLF Mall of India", "DLF Mall of India, Sector 18, Noida 201301", [], "noida-dlf-mall-of-india.webp", 1],
+    ["Dubai", "Business Bay", "Lobby Level, Anantara Downtown, Marasi Drive, Business Bay, Dubai, UAE", ["+971501941107"], "dubai-business-bay.webp", 0],
+    ["Washington DC", "11th Street", "427 11th St NW, Washington, DC, USA", ["+12028046434"], "washington-dc-11th-street.webp", 0],
+    ["Bangkok", "Sukhumvit", "23/2-3 Soi Sukhumvit 13, Khlong Toei Nuea, Watthana, Bangkok 10110, Thailand", ["+66918185248"], "bangkok-sukhumvit.webp", 0],
+    ["Abu Dhabi", "The Ritz-Carlton Grand Canal", "The Ritz-Carlton, Grand Canal, 3rd Street, Al Rawdah, Abu Dhabi, UAE", ["+971506683054"], "abu-dhabi-the-ritz-carlton-grand-canal.webp", 0],
+    ["Singapore", "Marina Bay Sands", "B1-01A, The Shoppes at Marina Bay Sands, 2 Bayfront Avenue, Singapore 018972", ["+6566341701"], "singapore-marina-bay-sands.webp", 0],
+    ["Pune", "Phoenix Marketcity, Viman Nagar", "Level 2, Phoenix Marketcity, Nagar Road, Viman Nagar, Pune 411014", ["+917045790574"], "", 1],
+    ["Gurugram", "Ambience Mall", "SN 319, 3rd Floor, Ambience Mall, DLF Phase 3, Gurugram 122002", ["+918130595505"], "", 0],
+    ["Delhi", "Select Citywalk, Saket", "S4, 2nd Floor, Select Citywalk, Saket, New Delhi 110017", ["+918130595498"], "delhi-select-citywalk-saket.webp", 1],
+    ["Faridabad", "Pacific Mall, NIT", "3F/11A, 3rd Floor, Pacific Mall, NIT Bus Terminal, near BK Chowk, Faridabad 121001", ["+918130013512"], "", 1],
+    ["Mumbai", "Palladium, Lower Parel", "3rd Floor, Palladium Mall, Senapati Bapat Marg, Lower Parel, Mumbai 400013", ["+918108397386"], "", 1],
+    ["Gurugram", "Cyber Hub", "Shop 19, DLF Cyber Hub, near Building 8, DLF Cyber City, Phase 2, Gurugram 122002", ["+918130594447"], "", 1],
+    ["Delhi", "Pacific Mall, Rajouri", "Level 3, Pacific Mall, Najafgarh Road, Subhash Nagar, New Delhi 110018", ["+918130595525", "+918130595496"], "", 1],
+    ["Chennai", "Phoenix Marketcity, Velachery", "142, Ground Floor, Phoenix Marketcity, Velachery Main Road, Velachery, Chennai 600042", ["+918882025826"], "chennai-phoenix-marketcity-velachery.webp", 1],
+    ["Bengaluru", "Orion Mall, Malleshwaram", "Level 2, Orion Mall, Dr Rajkumar Road, Malleshwaram, Bengaluru 560055", ["+919910826826", "+918130746047"], "", 1],
+    ["Mumbai", "Phoenix Marketcity, Kurla", "F81/82, 1st Floor, Phoenix Marketcity, 15 LBS Marg, Kamani Junction, Kurla West, Mumbai 400070", ["+919136121192"], "", 1],
+    ["Mumbai", "Kala Ghoda, Fort", "38 K Dubash Marg, Kala Ghoda, Fort, Mumbai 400001", ["+917021958415"], "mumbai-kala-ghoda-fort.webp", 1],
+    ["Kochi", "Lulu Mall, Edappally", "Shop 9, 2nd Floor, Lulu Mall, NH 47, Edappally, Kochi 682024", ["+918130599953"], "kochi-lulu-mall-edappally.webp", 1],
+    ["Bengaluru", "Mantri Mall, Malleshwaram", "T-1, 3rd Floor, Mantri Mall, Sampige Road, Malleshwaram, Bengaluru 560003", ["+917827941171"], "", 1],
+    ["Bengaluru", "Forum Shantiniketan, Whitefield", "Upper Ground Floor, Forum Shantiniketan, Whitefield Main Road, Hoodi, Bengaluru 560067", ["+918448581881"], "bengaluru-forum-shantiniketan-whitefield.webp", 1],
+    ["Delhi", "Aerocity", "Shop 3, Worldmark 1, Aerocity, New Delhi 110037", ["+918130620076"], "", 1],
+    ["Delhi", "Janpath, Connaught Place", "78 Janpath, Connaught Place, New Delhi 110001", ["+919310020740"], "delhi-janpath-connaught-place.webp", 1],
+    ["Chennai", "Express Avenue, Royapettah", "3rd Floor, Express Avenue, Royapettah, Chennai 600014", ["+918130599943"], "chennai-express-avenue-royapettah.webp", 1],
+    ["Mumbai", "BKC", "G-5, The Capital, G Block, Bandra Kurla Complex, Bandra East, Mumbai 400098", ["+917700972446", "+917700972445"], "mumbai-bkc.webp", 1],
+    ["Mumbai", "Seawoods, Navi Mumbai", "2nd Floor, Seawoods Grand Central Mall, Sector 40, Seawoods, Navi Mumbai 400706", ["+917208947201"], "", 1],
+    ["Lucknow", "Phoenix Palassio", "S-67, 2nd Floor, Phoenix Palassio, Sector 7, Gomti Nagar Extension, Lucknow 226010", ["+918130404503"], "", 1],
+    ["Mumbai", "Infiniti Mall, Malad", "TF 326, 3rd Floor, Infiniti Mall, New Link Road, Malad West, Mumbai 400064", ["+917738944312"], "", 1],
+    ["Indore", "Phoenix Citadel", "F-82, 1st Floor, Phoenix Citadel Mall, MR 10 Road Junction, Indore 452016", ["+918130547002"], "indore-phoenix-citadel.webp", 1],
+    ["Bengaluru", "Forum Rex Walk, Brigade Road", "204 and 205, Forum Rex Walk, Brigade Road, Ashok Nagar, Bengaluru 560001", ["+919810331940"], "bengaluru-forum-rex-walk-brigade-road.webp", 1],
+    ["Bengaluru", "Lulu Mall, Rajajinagar", "R-01, 2nd Floor, Lulu Mall, Gopalapura, opposite Sujatha Theatre, Rajajinagar, Bengaluru 560023", ["+918130603075"], "", 1],
+    ["Noida", "Advant Navis, Sector 142", "E-105, 1st Floor, Advant Navis Business Park, Noida 201305", ["+918826505910"], "", 1],
+    ["Lucknow", "Lulu Mall", "V-005, 2nd Floor, Lulu Mall, Sushant Golf City, Amar Shaheed Path, Lucknow 226030", ["+919810331955"], "lucknow-lulu-mall.webp", 1],
+    ["Noida", "Gaur City", "2 and 2A, 3rd Floor, Gaur City, Sector 4, Greater Noida West", ["+918130604789"], "noida-gaur-city.webp", 1],
+    ["Mumbai", "R City Mall, Ghatkopar", "T-1, 3rd Floor, R City Mall, LBS Marg, Ghatkopar West, Mumbai 400086", ["+918287935967"], "mumbai-r-city-mall-ghatkopar.webp", 1],
+    ["Kanpur", "Z Square Mall", "Shop 5, 4th Floor, Z Square Mall, Mall Road, Bada Chauraha, Civil Lines, Kanpur 208001", ["+917827941151"], "kanpur-z-square-mall.webp", 0],
+    ["Ahmedabad", "Phoenix Palladium", "FF/32, 4th Floor, Phoenix Palladium, opposite Zydus Hospital, Thaltej, Ahmedabad 380059", ["+918130605763"], "ahmedabad-phoenix-palladium.webp", 1],
+    ["Gurugram", "Worldmark, Sector 65", "Unit 3, Ground Floor, Worldmark 2, Sector 65, Gurugram 122001", ["+918130605399"], "gurugram-worldmark-sector-65.webp", 1],
+    ["Ghaziabad", "Shipra Mall, Indirapuram", "Shop 9, Shipra Mall, Vaibhav Khand, Indirapuram, Ghaziabad 201012", ["+919319899144"], "ghaziabad-shipra-mall-indirapuram.webp", 1],
+    ["Bengaluru", "Forum Falcon City, Kanakapura Road", "UGF 005, Upper Ground Floor, Forum Falcon City, Kanakapura Road, Bengaluru 560062", ["+918130518900"], "", 1],
+    ["Noida", "Route 63, Sector 63", "6B1, 6B2 and 5A, Foodies Hub, Electronic City Metro Station, Sector 63, Noida", ["+917827941200"], "", 1],
+    ["Gurugram", "Sector 29", "SCO 8, Ground Floor, Sector 29, Gurugram 122002", ["+918882025433"], "", 1],
+    ["Hyderabad", "Sarath City Capital Mall", "6F 101-105, 6th Floor, Sarath City Capital Mall, Miyapur Road, Kondapur, Hyderabad 500084", ["+918130599920"], "hyderabad-sarath-city-capital-mall.webp", 1],
+    ["Delhi", "Defence Colony", "D-16, Defence Colony, New Delhi 110024", ["+918882025830"], "delhi-defence-colony.webp", 1],
+    ["Pune", "Kopa Mall, Koregaon Park", "2-12 and 2-12A, 2nd Floor, The Kopa, North Main Road, Koregaon Park, Pune 411001", ["+917827941108"], "pune-kopa-mall-koregaon-park.webp", 1],
+    ["Hyderabad", "Inorbit Mall, Madhapur", "4th Floor, Inorbit Mall, APIIC Software Layout, Mindspace, Madhapur, Hyderabad 500081", ["+918882039271"], "hyderabad-inorbit-mall-madhapur.webp", 1],
+    ["Bengaluru", "Phoenix Mall of Asia, Yelahanka", "T-37, Phoenix Mall of Asia, Byatarayanapura, Yelahanka Hobli, Bengaluru 560092", ["+917827941130"], "bengaluru-phoenix-mall-of-asia-yelahanka.webp", 1],
+    ["Delhi", "Greater Kailash 2", "Unit 82, 1st Floor, Commercial Complex, Greater Kailash Part 2, New Delhi 110048", ["+917827941088"], "delhi-greater-kailash-2.webp", 1],
+    ["Mohali", "CP67", "T-019, 3rd Floor, CP67, Sector 67, Mohali 160062", ["+918130014169"], "mohali-cp67.webp", 1],
+    ["Bengaluru", "Bhartiya Mall, Thanisandra", "10(a) and 10(b), 1st Floor, Bhartiya Mall of Bengaluru, Bhartiya City, Thanisandra Main Road, Bengaluru 560064", ["+919717173592"], "", 1],
+    ["Pune", "Phoenix Mall of the Millennium, Wakad", "T-27, Phoenix Mall of the Millennium, next to Sayaji Hotel, Wakad, Pune 411057", ["+917827941109"], "", 1],
+    ["Kochi", "Forum Mall, Maradu", "SF-209, 2nd Floor, Forum Thomsun Mall, NH 47, Vyttila-Aroor Bypass, Maradu, Kochi 682304", ["+918130018713"], "", 1],
+    ["Gurugram", "Airia Mall, Sector 68", "SF-05, 2nd Floor, Airia Mall, Sector 68, Gurugram 122001", ["+917827941126"], "", 1],
+    ["Chandigarh", "Nexus Elante Mall", "309A, 3rd Floor, Nexus Elante Mall, Industrial Area Phase I, Chandigarh 160002", ["+917827941212"], "chandigarh-nexus-elante-mall.webp", 1],
+    ["Mumbai", "Infiniti Mall, Andheri", "301A, 3rd Floor, Infiniti Mall, Link Road, Oshiwara, Andheri West, Mumbai 400053", ["+918130595501"], "mumbai-infiniti-mall-andheri.webp", 1],
+    ["Bengaluru", "Ecoworld, Marathahalli", "R3, Ecoworld, Sarjapur Outer Ring Road, Marathahalli, Bengaluru 560103", ["+917303093521"], "", 1],
+    ["Ludhiana", "Paragon Waterfront", "SCO 16, Ground and 1st Floor, Paragon Waterfront, Fatehpur Awana, opposite Shivalik Fuel Station, Ludhiana 141012", ["+918130595298"], "ludhiana-paragon-waterfront.webp", 1],
+    ["Delhi", "Vegas Mall, Dwarka", "Restaurant 9, 5th Floor, Vegas Mall, Plot 6, Sector 14 North, Dwarka, New Delhi 110075", ["+919810331979"], "delhi-vegas-mall-dwarka.webp", 1],
+    ["Bhubaneswar", "Nexus Esplanade Mall", "SU 2 03A, 2nd Floor, Nexus Esplanade Mall, Bhubaneswar 751010", ["+917827941123"], "", 1]
+  ];
+  // No photo yet: Mantri Mall, Forum Falcon City, Airia Mall and Sector 29. The source page shows one photo for each pair, so confirm which is which first.
+  const abroad = ['Dubai', 'Abu Dhabi', 'Singapore', 'Bangkok', 'Washington DC'];
+  // Other names people may search for.
+  const also = { Delhi: 'new delhi ncr', Gurugram: 'gurgaon ncr', Noida: 'ncr', Ghaziabad: 'ncr', Faridabad: 'ncr', Mumbai: 'bombay', Bengaluru: 'bangalore', Chennai: 'madras', Kochi: 'cochin', Bhubaneswar: 'bhubaneshwar', Mohali: 'punjab', Ludhiana: 'punjab', Dubai: 'uae abroad', 'Abu Dhabi': 'uae abroad', Singapore: 'abroad', Bangkok: 'thailand abroad', 'Washington DC': 'usa america abroad' };
+  const book = 'https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5';
+  const $ = id => document.getElementById(id);
+  const group = c => abroad.includes(c) ? 'Abroad' : c;
+  const sizes = {};
+  for (const [c] of outlets) sizes[group(c)] = (sizes[group(c)] || 0) + 1;
+  const groups = Object.keys(sizes).sort((a, b) => (a === 'Abroad') - (b === 'Abroad') || sizes[b] - sizes[a] || a.localeCompare(b));
+  let current = 'Mumbai';
+
+  const pretty = t => t.startsWith('+91') ? `+91 ${t.slice(3, 8)} ${t.slice(8)}` : t.startsWith('+1') ? `+1 ${t.slice(2, 5)} ${t.slice(5, 8)} ${t.slice(8)}` : t;
+  const card = ([city, name, addr, tels, img, online]) => {
+    const title = abroad.includes(city) ? city : name;
+    const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Punjab Grill, ${name}, ${city}`);
+    return `<li class="card">
+      ${img ? `<img loading="lazy" src="images/outlets/${img}" alt="Punjab Grill, ${name}, ${city}" width="720" height="480">` : '<div class="none"></div>'}
+      <div><h3>${title}</h3><p>${addr}</p>
+      <div class="links">${tels.map(t => `<a href="tel:${t}">${pretty(t)}</a>`).join('')}<a href="${map}" target="_blank" rel="noopener" aria-label="Directions to ${title}">Directions</a></div>
+      ${online ? `<a class="btn" href="${book}" aria-label="Book a table at ${title}">Book a table</a>` : `<a class="btn call" href="tel:${tels[0]}" aria-label="Call ${title} to book">Call to book</a>`}</div></li>`;
+  };
+  const draw = () => {
+    const words = $('find').value.toLowerCase().split(/[\s,]+/).filter(Boolean);
+    const hits = outlets.filter(([c, n, a]) => words.length
+      ? words.every(w => `${c} ${also[c] || ''} ${n} ${a}`.toLowerCase().includes(w))
+      : group(c) === current);
+    hits.sort((a, b) => !a[4] - !b[4]);
+    const many = `${hits.length} ${hits.length === 1 ? 'restaurant' : 'restaurants'}`;
+    $('count').textContent = !hits.length ? 'No match. Try a city name, or choose one above.'
+      : words.length ? `${many} found` : current === 'Abroad' ? `${many} abroad` : `${many} in ${current}`;
+    $('cards').innerHTML = hits.map(card).join('');
+    for (const b of $('chips').children) b.setAttribute('aria-pressed', !words.length && b.dataset.c === current);
+  };
+  $('total').textContent = `${outlets.length} restaurants. One near you.`;
+  $('chips').innerHTML = groups.map(g => `<button type="button" data-c="${g}">${g} ${sizes[g]}</button>`).join('');
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    current = b.dataset.c;
+    $('find').value = '';
+    draw();
+  });
+  $('find').addEventListener('input', draw);
+  draw();
+
+  // On phones, keep both actions in reach once the main buttons have scrolled away.
+  const seen = new IntersectionObserver(([e]) => $('bar').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-70px 0px 0px' });
+  seen.observe($('actions'));
+}
+</script>
+</body>
+</html>

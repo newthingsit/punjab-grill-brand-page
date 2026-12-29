@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punjab Grill | Book a table or order food online</title>
+<meta name="description" content="Reserve a table at a Punjab Grill restaurant near you, or order kebabs, curries and kulcha online for delivery.">
+<meta name="theme-color" content="#191514">
+<meta property="og:title" content="Punjab Grill | Book a table or order food online">
+<meta property="og:description" content="Reserve a table at a restaurant near you, or order online for delivery.">
+<!-- Link previews need a full web address: change this to your own copy of images/booth-and-bar.jpg once the page is live. -->
+<meta property="og:image" content="https://punjabgrill.in/wp-content/themes/marco/image/gallery/locations/bkc/00004883.jpg">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Noto+Serif+Gurmukhi:wght@500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#191514;--gold:#f4c93a;--cream:#fbf1e2;--wine:#5d1a1c;--pale:#f0dfcb;
+  --head:Federo,"Josefin Sans","Century Gothic",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:#fff;color-scheme:dark;font:16px/1.6 Poppins,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,64px)}
+p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pad{padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;border-radius:99px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.dark{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px 20px;padding-block:8px;background:var(--ink)}
+.logo{margin-right:auto}
+.logo img{width:60px;height:60px;border-radius:6px}
+.top nav a{display:inline-block;padding:10px 12px;text-decoration:none}
+.top nav a:hover{color:var(--gold)}
+.top .btn{min-height:44px;padding:8px 20px}
+
+/* A round plate cropped out of a photo. w,h: photo size. x,y,r: plate centre and radius in the photo. */
+.plate{display:block;aspect-ratio:1;border-radius:50%;background-image:var(--src);background-repeat:no-repeat;
+  background-size:calc(var(--w)/(2*var(--r))*100%) auto;
+  background-position:calc((var(--x) - var(--r))/(var(--w) - 2*var(--r))*100%) calc((var(--y) - var(--r))/(var(--h) - 2*var(--r))*100%);
+  box-shadow:0 26px 40px -14px rgb(0 0 0/.55)}
+
+/* Hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4vw;align-items:end;min-height:min(calc(100svh - 76px),820px);padding-block:48px clamp(48px,6vw,84px);
+  background:linear-gradient(90deg,rgb(25 21 20/.92),rgb(25 21 20/.55) 52%,rgb(25 21 20/.1)),linear-gradient(0deg,rgb(25 21 20/.7),transparent 45%),url("images/hero-dining-room.jpg") 50% 45%/cover var(--ink)}
+.hello{font:500 clamp(26px,3vw,40px)/1.4 "Noto Serif Gurmukhi",serif;color:var(--gold)}
+.hero h1{font-size:clamp(44px,6.6vw,92px);margin:6px 0 18px}
+.hero p.say{max-width:44ch;font-size:18px;margin-bottom:28px}
+.hero .plate{width:min(100%,500px);justify-self:end;margin-bottom:clamp(-170px,-11vw,-90px);z-index:2;animation:serve 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes serve{from{transform:translateX(30%) rotate(50deg)}}
+
+/* Food */
+.food{background:var(--gold);color:var(--ink)}
+.food :focus-visible,.where :focus-visible{outline-color:var(--ink)}
+.intro{max-width:620px}
+.intro p{margin-top:14px;font-size:18px}
+.dishes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(18px,3vw,44px);margin:clamp(36px,5vw,64px) 0 44px}
+.dishes .plate{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.dishes li:hover .plate{transform:rotate(14deg) scale(1.03)}
+.dishes h3{font-size:clamp(24px,2.3vw,30px);margin:24px 0 6px}
+
+/* Dining rooms */
+.rooms{background:var(--ink)}
+.rooms .top-line{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.rooms .intro p{color:var(--pale)}
+.pics{display:grid;grid-template-columns:2.1fr 1fr 1fr;gap:10px;margin-top:40px}
+.pics img{width:100%;height:clamp(300px,38vw,520px);object-fit:cover}
+
+/* Outlet finder */
+.where{background:var(--cream);color:var(--ink);color-scheme:light}
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(28px,4vw,64px);margin-top:36px}
+label{display:block;font-weight:500;margin-bottom:6px}
+input{width:100%;min-height:54px;font:inherit;padding:10px 20px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips button{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border:0;border-radius:99px;background:#f0dcbd;color:var(--ink);cursor:pointer}
+.chips button:hover{background:#e8cb9c}
+.chips button[aria-pressed=true]{background:var(--wine);color:#fff}
+.found{background:var(--wine);color:#fff;display:flex;flex-direction:column}
+.found figure{margin:0;position:relative}
+.found img{width:100%;height:240px;object-fit:cover}
+.found figcaption{position:absolute;left:0;bottom:0;padding:5px 12px;background:var(--wine);font-size:14px}
+.list{padding:26px clamp(18px,3vw,36px) 32px}
+.list h3{font-size:34px}
+.list ul{columns:2 200px;column-gap:28px;margin:14px 0 24px}
+.list li{break-inside:avoid;padding:5px 0}
+.found :focus-visible{outline-color:var(--gold)}
+
+/* Story */
+.story{background:var(--wine)}
+.story .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);align-items:center}
+.story img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:22% 50%}
+.story p{margin-top:18px;max-width:56ch}
+.awards{margin-top:30px;border-top:1px solid #a4605a}
+.awards li{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid #a4605a}
+.awards b{font:400 24px/1.3 var(--head);color:var(--gold);flex:0 0 58px}
+
+/* Last call */
+.last{display:grid;place-items:center;text-align:center;gap:26px;min-height:460px;background:linear-gradient(rgb(25 21 20/.62),rgb(25 21 20/.62)),url("images/closing-dining-room.jpg") 50% 40%/cover var(--ink)}
+.last>div{display:grid;justify-items:center;gap:26px}
+.last .row{justify-content:center}
+footer{padding-block:48px 36px;background:var(--ink)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+footer h3{font-size:22px;color:var(--gold);margin-bottom:8px}
+footer a{display:inline-block;padding:5px 0}
+footer .note{grid-column:1/-1;font-size:14px;color:var(--pale);border-top:1px solid #57493a;padding-top:20px}
+.bar{display:none}
+
+@media(max-width:960px){.top nav{display:none}.dishes{grid-template-columns:repeat(2,minmax(0,1fr))}.finder{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  html{scroll-padding-top:70px}
+  .top .btn{display:none}
+  .logo img{width:52px;height:52px}
+  .hero{grid-template-columns:minmax(0,1fr);align-content:end;gap:32px;min-height:calc(100svh - 68px);padding-block:64px 0;background-position:0 0,0 0,50% 0;background-size:auto,auto,auto 74%}
+  .hero{background-image:linear-gradient(0deg,rgb(25 21 20) 30%,rgb(25 21 20/.72) 58%,rgb(25 21 20/.15)),none,url("images/hero-dining-room.jpg")}
+  .hero p.say{font-size:16px;margin-bottom:22px}
+  .hero .row{gap:8px}
+  .hero .row .btn{flex:1 1 auto;padding-inline:12px;white-space:nowrap}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px}
+  .chips button{flex:none}
+  .hero .plate{width:62%;margin-bottom:-90px}
+  .food{padding-top:130px}
+  .dishes{gap:30px 18px}
+  .dishes p{font-size:15px}
+  .pics{grid-template-columns:1fr 1fr}
+  .pics img{height:240px}
+  .pics img:first-child{grid-column:1/-1}
+  .story .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  footer{padding-bottom:100px}
+  .bar{position:fixed;inset:auto 0 0;z-index:7;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--ink);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .bar.on{transform:none;visibility:visible}
+  .bar .btn{padding:10px 8px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top pad" id="top">
+  <a class="logo" href="#top"><img src="images/logo.jpg" alt="Punjab Grill" width="60" height="60"></a>
+  <nav aria-label="Page sections">
+    <a href="#food">Food</a>
+    <a href="#rooms">Dining rooms</a>
+    <a href="#outlets">Outlets</a>
+    <a href="#story">Our story</a>
+  </nav>
+  <a class="btn" data-go="book" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+  <a class="btn line" data-go="order" href="https://delivery.punjabgrill.in/">Order online</a>
+</header>
+
+<main>
+<section class="hero pad">
+  <div>
+    <p class="hello" lang="pa">ਜੀ ਆਇਆਂ ਨੂੰ</p>
+    <h1>The royal table of Punjab</h1>
+    <p class="say">Kebabs from the tandoor, slow-cooked dal and stuffed kulcha, served in our dining rooms or delivered to your door.</p>
+    <div class="row" id="actions">
+      <a class="btn" data-go="book" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+      <a class="btn line" data-go="order" href="https://delivery.punjabgrill.in/">Order food online</a>
+    </div>
+  </div>
+  <div class="plate" role="img" aria-label="A platter of assorted kebabs" style="--src:url(images/kebab-platter.jpg);--w:730;--h:584;--x:324;--y:279;--r:236"></div>
+</section>
+
+<section class="food band pad" id="food">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Fill the table</h2>
+      <p>Order a spread for tonight, straight from the outlet nearest you.</p>
+    </div>
+    <ul class="dishes">
+      <li><span class="plate" role="img" aria-label="Paneer tikka on a white plate" style="--src:url(images/paneer-tikka.jpg);--w:731;--h:584;--x:466;--y:253;--r:210"></span>
+        <h3>Kebabs</h3><p>Paneer Tikka Multani, Nadru Galouti, Tandoori Gucchi</p></li>
+      <li><span class="plate" role="img" aria-label="Tandoori chicken in an orange gravy" style="--src:url(images/chicken-curry.jpg);--w:832;--h:665;--x:374;--y:340;--r:200"></span>
+        <h3>Curries</h3><p>Dal Punjab Grill, Punjab Grill Paneer 1965, Kesar Malai Kofta</p></li>
+      <li><span class="plate" role="img" aria-label="A bowl finished with a swirl of cream" style="--src:url(images/makhani.jpg);--w:731;--h:584;--x:470;--y:250;--r:186"></span>
+        <h3>Makhani</h3><p>Paneer Makhani in our silky, creamy tomato gravy</p></li>
+      <li><span class="plate" role="img" aria-label="A round stuffed kulcha" style="--src:url(images/kulcha.jpg);--w:832;--h:665;--x:639;--y:328;--r:184"></span>
+        <h3>Kulcha</h3><p>Classic Aloo Payaz, Banarasi Tamatar, Malai</p></li>
+    </ul>
+    <div class="row">
+      <a class="btn dark" data-go="order" href="https://delivery.punjabgrill.in/">Order food online</a>
+      <a class="btn line" style="color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)" href="https://punjabgrill.in/punjab-grill-menu/">See the full menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="rooms band pad" id="rooms">
+  <div class="wrap">
+    <div class="top-line">
+      <div class="intro">
+        <h2>Stay for a long dinner</h2>
+        <p>Tell us the outlet, date, time and number of guests, and we'll keep a table for you.</p>
+      </div>
+      <a class="btn" data-go="book" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+    </div>
+    <div class="pics">
+      <img loading="lazy" src="images/booth-and-bar.jpg" alt="Curved leather booth and bar at Punjab Grill BKC, Mumbai">
+      <img loading="lazy" src="images/dipping-bread.jpg" alt="A hand dipping bread into a chicken curry">
+      <img loading="lazy" src="images/copper-mug-drink.jpg" alt="An iced drink with mint and lime in a copper mug">
+    </div>
+  </div>
+</section>
+
+<section class="where band pad" id="outlets">
+  <div class="wrap">
+    <div class="intro">
+      <h2>57 restaurants. One near you.</h2>
+    </div>
+    <div class="finder">
+      <div>
+        <label for="find">Search by city or area</label>
+        <input id="find" type="search" placeholder="Try Pune or Cyber Hub" autocomplete="off">
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="found">
+        <figure><img id="pic" loading="lazy" alt=""><figcaption id="cap"></figcaption></figure>
+        <div class="list">
+          <div aria-live="polite"><h3 id="city"></h3><ul id="names"></ul></div>
+          <a class="btn" data-go="book" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+          <p style="margin-top:14px;font-size:14px;color:var(--pale)">You'll select your outlet on the booking page.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story band pad" id="story">
+  <div class="wrap">
+    <img loading="lazy" src="images/lion-sign.jpg" alt="The illuminated Punjab Grill lion sign">
+    <div>
+      <h2>Under the sign of the lion</h2>
+      <p>Our lion honours Maharaja Ranjit Singh, known as Sher-e-Punjab, the Lion of Punjab. Since 2008 we have cooked the food of undivided Punjab from long-held recipes, plated in a modern way.</p>
+      <ul class="awards">
+        <li><b>2019</b><span>Singapore Tatler Best Restaurants</span></li>
+        <li><b>2017</b><span>Times Food Awards, Best North Indian, Bangalore</span></li>
+        <li><b>2017</b><span>Thailand Tatler Best Restaurants</span></li>
+        <li><b>2014</b><span>Times Food Awards, Best North Indian, Gurgaon</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="last pad">
+  <div>
+    <h2>Your table or ours?</h2>
+    <div class="row">
+      <a class="btn" data-go="book" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+      <a class="btn line" data-go="order" href="https://delivery.punjabgrill.in/">Order food online</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pad">
+  <div class="wrap">
+    <div><h3>Opening hours</h3><p>Every day, 12 noon to 11:30 pm.<br>Hours may differ by outlet.</p></div>
+    <div><h3>Contact</h3><a href="mailto:pg.crm@lbf.co.in">pg.crm@lbf.co.in</a><br><a href="https://punjabgrill.in/">punjabgrill.in</a></div>
+    <div><h3>Follow us</h3><a href="https://www.instagram.com/punjabgrillofficial/">Instagram</a><br><a href="https://www.facebook.com/punjabgrillIndia/">Facebook</a></div>
+    <p class="note">Punjab Grill never asks for your card PIN, CVV, password or OTP. Please don't share them with anyone. Punjab Grill is a unit of Lite Bite Foods.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn" data-go="book" href="https://reserve.restroworks.co/booking?auth_id=69fc942dd0f7b0ce40dd94a5">Book a table</a>
+  <a class="btn line" data-go="order" href="https://delivery.punjabgrill.in/">Order online</a>
+</div>
+
+<script>
+{
+  // Outlets listed in the booking app on 29 December 2026. Update this list, and the "57" heading, when outlets open or close.
+  // also: other names people may search for.
+  const cities = [
+    { name: 'Delhi', also: 'new delhi ncr', outlets: ['Select Citywalk, Saket', 'Pacific Mall, Tagore Garden', 'Janpath', 'Aerocity', 'Defence Colony', 'GK 2', 'Vegas Mall, Dwarka', 'Elegante, NSP Pitampura'] },
+    { name: 'Gurugram', also: 'gurgaon ncr', outlets: ['Cyber Hub', 'Worldmark', 'Sector 29', 'Airia Mall'] },
+    { name: 'Noida', also: 'ncr', outlets: ['Mall of India', 'Advant Mall', 'Sector 63', 'Gaur City 1, Greater Noida'] },
+    { name: 'Mumbai', also: 'bombay', outlets: ['BKC', 'Lower Parel', 'Kurla', 'Fort, Kala Ghoda', 'Seawoods', 'R City, Ghatkopar', 'Infiniti Mall, Malad', 'Infiniti Mall, Andheri West', 'Nesco, Goregaon', 'Sky City Mall, Borivali', 'Quantum, Hiranandani Estate, Thane', 'Lake Shore Viviana'] },
+    { name: 'Bengaluru', also: 'bangalore', outlets: ['Orion, Malleshwaram', 'Shantiniketan, Whitefield', 'Mantri Square Mall', 'Forum Rex Walk', 'Mall of Asia', 'Lulu Mall', 'Falcon', 'Bhartiya Mall', 'Eco World', 'Bagmane'] },
+    { name: 'Pune', outlets: ['Viman Nagar', 'Wakad', 'Kopa'] },
+    { name: 'Chennai', also: 'madras', outlets: ['PMC, Velachery', 'Royapettah'] },
+    { name: 'Hyderabad', outlets: ['Inorbit Mall', 'Sarath City'] },
+    { name: 'Kochi', also: 'cochin', outlets: ['Lulu, Edappally', 'Forum'] },
+    { name: 'Lucknow', outlets: ['Phoenix Palassio Mall', 'Lulu Mall'] },
+    { name: 'Chandigarh', outlets: ['Elante'] },
+    { name: 'Mohali', also: 'punjab', outlets: ['CP-67'] },
+    { name: 'Ludhiana', also: 'punjab', outlets: ['Ludhiana'] },
+    { name: 'Ghaziabad', also: 'ncr', outlets: ['Shipra Mall'] },
+    { name: 'Faridabad', also: 'ncr', outlets: ['Pacific Mall, NIT'] },
+    { name: 'Ahmedabad', outlets: ['Palladium'] },
+    { name: 'Indore', outlets: ['Phoenix Citadel Mall'] },
+    { name: 'Bhubaneswar', also: 'bhubaneshwar', outlets: ['Nexus Esplanade'] }
+  ];
+  // Real outlet photos from the Punjab Grill gallery; the caption always says where the photo was taken.
+  const base = 'images/';
+  const photos = {
+    Mumbai: ['outlet-mumbai-bkc.jpg', 'BKC, Mumbai'],
+    Delhi: ['outlet-delhi-saket.jpg', 'Saket, Delhi'],
+    Pune: ['outlet-pune.jpg', 'Pune'],
+    Lucknow: ['outlet-lucknow.jpg', 'Lucknow']
+  };
+  const $ = id => document.getElementById(id);
+  let current = 'Mumbai';
+
+  const show = (title, names, photo) => {
+    $('city').textContent = title;
+    $('names').innerHTML = names.map(n => `<li>${n}</li>`).join('');
+    const [src, cap] = photo || photos.Mumbai;
+    if ($('pic').dataset.src !== src) { $('pic').dataset.src = src; $('pic').src = base + src; }
+    $('pic').alt = 'Dining room at Punjab Grill ' + cap;
+    $('cap').textContent = cap;
+  };
+  const draw = () => {
+    const words = $('find').value.toLowerCase().split(/[\s,]+/).filter(Boolean);
+    if (!words.length) {
+      const c = cities.find(c => c.name === current);
+      show(c.name, c.outlets, photos[c.name]);
+    } else {
+      const hits = cities.flatMap(c => c.outlets
+        .filter(o => words.every(w => `${c.name} ${c.also || ''} ${o}`.toLowerCase().includes(w)))
+        .map(o => ({ city: c.name, o })));
+      const one = new Set(hits.map(h => h.city)).size === 1;
+      if (!hits.length) show('No match', ['Try a city name, or pick one from the list.']);
+      else if (one) show(hits[0].city, hits.map(h => h.o), photos[hits[0].city]);
+      else show(`${hits.length} outlets`, hits.map(h => `${h.o}, ${h.city}`));
+    }
+    for (const b of $('chips').children) b.setAttribute('aria-pressed', !words.length && b.dataset.c === current);
+  };
+  $('chips').innerHTML = cities.map(c => `<button type="button" data-c="${c.name}">${c.name} ${c.outlets.length}</button>`).join('');
+  $('chips').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    current = b.dataset.c;
+    $('find').value = '';
+    draw();
+  });
+  $('find').addEventListener('input', draw);
+  draw();
+
+  // On phones, keep both actions in reach once the main buttons have scrolled away.
+  const seen = new IntersectionObserver(([e]) => $('bar').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-70px 0px 0px' });
+  seen.observe($('actions'));
+}
+</script>
+</body>
+</html>
